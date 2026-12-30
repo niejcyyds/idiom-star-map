@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>成語星圖｜成語配對記憶小遊戲</title>
+  <meta name="description" content="《成語星圖》是一個把成語和短線索配成一對的星空記憶遊戲。兩種難度、連擊計分、提示、成語小卡與本機最高分，免登入、免安裝。">
+  <meta name="theme-color" content="#071326">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem("idiomStarMap.v1") || "null");
+        if (saved && saved.theme === "light") {
+          document.documentElement.dataset.theme = "light";
+        }
+      } catch (error) {
+        /* 私密視窗或停用儲存時，使用預設深色主題。 */
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- 原創圖示庫：全部以內嵌 SVG 製作，不載入外部圖檔或字體。 -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="icon-star" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 1.7c.65 5.2 3.1 7.65 8.3 8.3-5.2.65-7.65 3.1-8.3 8.3-.65-5.2-3.1-7.65-8.3-8.3 5.2-.65 7.65-3.1 8.3-8.3Z"/>
+      <path fill="currentColor" stroke="none" opacity=".55" d="M19.4 15.4c.22 1.77 1.06 2.61 2.83 2.83-1.77.22-2.61 1.06-2.83 2.83-.22-1.77-1.06-2.61-2.83-2.83 1.77-.22 2.61-1.06 2.83-2.83Z"/>
+    </symbol>
+    <symbol id="icon-volume" viewBox="0 0 24 24">
+      <path d="M4 9.5v5h3.4l4.6 3.8V5.7L7.4 9.5H4Z"/>
+      <path d="M15.2 9a4.4 4.4 0 0 1 0 6"/>
+      <path d="M18 6.5a8 8 0 0 1 0 11"/>
+    </symbol>
+    <symbol id="icon-mute" viewBox="0 0 24 24">
+      <path d="M4 9.5v5h3.4l4.6 3.8V5.7L7.4 9.5H4Z"/>
+      <path d="m16 9 5 5m0-5-5 5"/>
+    </symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24">
+      <path d="M20.2 14.2A8.4 8.4 0 0 1 9.8 3.8 8.5 8.5 0 1 0 20.2 14.2Z"/>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 7v5l3.2 2"/>
+    </symbol>
+    <symbol id="icon-cards" viewBox="0 0 24 24">
+      <rect x="8" y="3.5" width="11.5" height="16" rx="2"/>
+      <path d="M5 6.5v11.8a2.2 2.2 0 0 0 2.2 2.2h9.4"/>
+    </symbol>
+    <symbol id="icon-bolt" viewBox="0 0 24 24">
+      <path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/>
+    </symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24">
+      <path d="M20 11a8 8 0 0 0-14.3-4.4L4 8.5M4 4v4.5h4.5M4 13a8 8 0 0 0 14.3 4.4L20 15.5M20 20v-4.5h-4.5"/>
+    </symbol>
+    <symbol id="icon-bulb" viewBox="0 0 24 24">
+      <path d="M9 18h6M10 21h4M8.2 14.8a6 6 0 1 1 7.6 0c-.8.7-1.3 1.3-1.5 2.2h-4.6c-.2-.9-.7-1.5-1.5-2.2Z"/>
+    </symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24">
+      <path d="M12 6.5C10.3 5.2 8.2 4.6 4.5 4.7v12.6c3.7-.1 5.8.5 7.5 1.8 1.7-1.3 3.8-1.9 7.5-1.8V4.7c-3.7-.1-5.8.5-7.5 1.8Z"/>
+      <path d="M12 6.5v12.6"/>
+    </symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+      <path d="M4 12h15m-6-6 6 6-6 6"/>
+    </symbol>
+    <symbol id="icon-arrow-left" viewBox="0 0 24 24">
+      <path d="M20 12H5m6 6-6-6 6-6"/>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24">
+      <path d="M8 5.5v13l10-6.5-10-6.5Z" fill="currentColor" stroke="none"/>
+    </symbol>
+  </svg>
+
+  <div class="sky" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" id="brand-link" href="#home" aria-label="成語星圖，返回主頁">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><use href="#icon-star"></use></svg>
+        </span>
+        <span class="brand-text">
+          <strong>成語星圖</strong>
+          <span>IDIOM STAR MAP</span>
+        </span>
+      </a>
+      <div class="header-controls">
+        <button class="control-btn sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="開啟音效" title="開啟音效">
+          <span class="control-icon sound-on" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><use href="#icon-volume"></use></svg>
+          </span>
+          <span class="control-icon sound-off" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><use href="#icon-mute"></use></svg>
+          </span>
+          <span class="control-label" id="sound-label">音效：關</span>
+        </button>
+        <button class="control-btn theme-toggle" id="theme-toggle" type="button" aria-label="切換至淺色主題" title="切換至淺色主題">
+          <span class="control-icon theme-icon theme-icon--sun" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><use href="#icon-sun"></use></svg>
+          </span>
+          <span class="control-icon theme-icon theme-icon--moon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><use href="#icon-moon"></use></svg>
+          </span>
+          <span class="control-label" id="theme-label">淺色</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 主頁 -->
+    <section class="screen" id="home-screen" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-star"></use></svg>
+            互動小遊戲 · 成語記憶配對
+          </p>
+          <h1 id="home-title" tabindex="-1">翻開一張卡，<br><span>點亮一顆成語星。</span></h1>
+          <p class="lead">在星空棋盤上，把成語和它的意思配成一對。每局約兩分鐘，邊玩邊把成語記進心裡。</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#modes">
+              開始探索
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+            </a>
+            <a class="btn btn--text" href="#how-to">先看玩法</a>
+          </div>
+          <ul class="hero-chips" aria-label="網站特色">
+            <li><span class="chip-star" aria-hidden="true">✦</span>12 組原創成語題庫</li>
+            <li><span class="chip-star" aria-hidden="true">✦</span>2 種遊玩節奏</li>
+            <li><span class="chip-star" aria-hidden="true">✦</span>最高分只存本機</li>
+          </ul>
+        </div>
+
+        <div class="hero-stage">
+          <div class="orbit orbit--outer" aria-hidden="true"></div>
+          <div class="orbit orbit--inner" aria-hidden="true"></div>
+          <div class="starmap-frame">
+            <img src="assets/star-map.svg" width="600" height="600" alt="由原創星座、星芒和軌道線組成的星圖插畫">
+          </div>
+          <div class="floating-card floating-card--term" aria-hidden="true">
+            <span class="floating-card__tag">成語卡</span>
+            <strong>守株待兔</strong>
+            <span class="floating-card__line"></span>
+          </div>
+          <div class="floating-card floating-card--clue" aria-hidden="true">
+            <span class="floating-card__tag">線索卡</span>
+            <strong>妄想不勞而獲</strong>
+            <span class="floating-card__match">配對成功　+100</span>
+          </div>
+          <span class="hero-spark hero-spark--one" aria-hidden="true">✦</span>
+          <span class="hero-spark hero-spark--two" aria-hidden="true">✦</span>
+          <span class="hero-spark hero-spark--three" aria-hidden="true">✦</span>
+        </div>
+      </div>
+
+      <section class="section modes-section" id="modes" aria-labelledby="modes-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">選擇節奏</p>
+            <h2 id="modes-title">選一個節奏，<span>開始今天的星空。</span></h2>
+          </div>
+          <p class="section-note">每局隨機抽出成語，洗牌後翻開卡牌。玩完一局，再來一局，每次遇到的星圖都不一樣。</p>
+        </div>
+
+        <div class="mode-grid">
+          <button class="mode-card mode-card--casual" type="button" data-mode="casual" aria-label="開始休閒模式：8 對卡牌，120 秒">
+            <span class="mode-card__top">
+              <span class="mode-emblem" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><use href="#icon-cards"></use></svg>
+              </span>
+              <span class="mode-kicker">輕鬆起步</span>
+            </span>
+            <span class="mode-name">休閒模式</span>
+            <span class="mode-desc">慢慢認，慢慢記。適合第一次玩，或想輕鬆重溫成語的你。</span>
+            <span class="mode-tags">
+              <span class="mode-tag">8 對卡牌</span>
+              <span class="mode-tag">120 秒</span>
+              <span class="mode-tag mode-tag--soft">入門</span>
+            </span>
+            <span class="mode-card__bottom">
+              <span class="mode-best">
+                <span class="mode-best__label">本機最佳</span>
+                <strong id="best-casual">尚未挑戰</strong>
+              </span>
+              <span class="mode-cta">
+                開始遊玩
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+              </span>
+            </span>
+          </button>
+
+          <button class="mode-card mode-card--challenge" type="button" data-mode="challenge" aria-label="開始挑戰模式：10 對卡牌，90 秒">
+            <span class="mode-card__top">
+              <span class="mode-emblem" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><use href="#icon-bolt"></use></svg>
+              </span>
+              <span class="mode-kicker">進階挑戰</span>
+            </span>
+            <span class="mode-name">挑戰模式</span>
+            <span class="mode-desc">十對卡牌、九十秒。給熟悉玩法、想測試記憶與反應的你。</span>
+            <span class="mode-tags">
+              <span class="mode-tag">10 對卡牌</span>
+              <span class="mode-tag">90 秒</span>
+              <span class="mode-tag mode-tag--accent">較高難度</span>
+            </span>
+            <span class="mode-card__bottom">
+              <span class="mode-best">
+                <span class="mode-best__label">本機最佳</span>
+                <strong id="best-challenge">尚未挑戰</strong>
+              </span>
+              <span class="mode-cta">
+                接受挑戰
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+              </span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section class="section howto-section" id="how-to" aria-labelledby="howto-title">
+        <div class="section-heading section-heading--center">
+          <div>
+            <p class="eyebrow">玩法很簡單</p>
+            <h2 id="howto-title">三步，<span>點亮你的成語星圖。</span></h2>
+            <p class="section-note section-note--center">不用背規則。翻開兩張卡，剩下的交給你的記憶。</p>
+          </div>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step-number" aria-hidden="true">01</span>
+            <h3>翻開兩張卡</h3>
+            <p>先翻一張，再翻另一張。每次只能同時比較兩張尚未配對的卡。</p>
+          </li>
+          <li class="step">
+            <span class="step-number" aria-hidden="true">02</span>
+            <h3>找到它的意思</h3>
+            <p>把成語和短線索配成一對。成功後，下方會亮起完整釋義和例句。</p>
+          </li>
+          <li class="step">
+            <span class="step-number" aria-hidden="true">03</span>
+            <h3>點亮整幅星圖</h3>
+            <p>在限時內完成所有配對。用更少提示、剩下更多時間，就能拿到三星。</p>
+          </li>
+        </ol>
+
+        <p class="howto-note">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-bulb"></use></svg>
+          小提醒：提示每次扣 30 分、每局最多三次；分數不會低於 0。連擊獎勵單局最多 +60 分。
+        </p>
+      </section>
+    </section>
+
+    <!-- 遊戲畫面 -->
+    <section class="screen game-shell" id="game-screen" aria-labelledby="game-title" hidden>
+      <div class="game-top">
+        <div class="game-heading">
+          <button class="back-link" id="game-back" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow-left"></use></svg>
+            返回星圖
+          </button>
+          <div class="game-title-row">
+            <h2 id="game-title" tabindex="-1">休閒模式</h2>
+            <span class="mode-pill" id="game-mode-meta">8 對 · 120 秒</span>
+          </div>
+        </div>
+        <div class="game-actions">
+          <button class="btn btn--secondary btn--hint" id="hint-btn" type="button" title="使用提示，每次扣 30 分">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-bulb"></use></svg>
+            <span>提示</span>
+            <span class="hint-count" id="hint-count">3/3</span>
+          </button>
+          <button class="btn btn--secondary" id="restart-btn" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-refresh"></use></svg>
+            <span>重新開始</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="stats" aria-label="遊戲狀態">
+        <div class="stat stat--time" id="time-stat">
+          <span class="stat__icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><use href="#icon-clock"></use></svg>
+          </span>
+          <div class="stat__body">
+            <div class="stat__label">
+              <span class="time-label">剩餘時間</span>
+              <span class="time-warning" id="time-warning" hidden>時間不足</span>
+            </div>
+            <div class="stat__value" id="time-value">02:00</div>
+            <div class="time-track" aria-hidden="true"><span id="time-progress"></span></div>
+          </div>
+        </div>
+        <div class="stat stat--score">
+          <span class="stat__icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><use href="#icon-star"></use></svg>
+          </span>
+          <div class="stat__body">
+            <div class="stat__label">目前得分</div>
+            <div class="stat__value" id="score-value">0</div>
+            <div class="stat__sub">最佳 <span id="best-value">--</span></div>
+          </div>
+        </div>
+        <div class="stat stat--pairs">
+          <span class="stat__icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><use href="#icon-cards"></use></svg>
+          </span>
+          <div class="stat__body">
+            <div class="stat__label">已配對</div>
+            <div class="stat__value" id="pairs-value">0 / 8</div>
+            <div class="stat__sub">把星圖點亮</div>
+          </div>
+        </div>
+        <div class="stat stat--combo">
+          <span class="stat__icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><use href="#icon-bolt"></use></svg>
+          </span>
+          <div class="stat__body">
+            <div class="stat__label">連擊</div>
+            <div class="stat__value" id="combo-value">×0</div>
+            <div class="stat__sub">連續配對可加分</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="board-panel">
+        <div class="board-head">
+          <p class="board-instruction" id="game-instructions">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-star"></use></svg>
+            翻開兩張卡，把成語和短線索配成一對。
+          </p>
+          <span class="board-mode" id="board-mode-label">休閒 · 8 對</span>
+        </div>
+
+        <div class="board" id="game-board" role="group" aria-label="成語配對卡牌" aria-describedby="game-instructions" data-cols="4">
+          <svg class="constellation-lines" id="constellation-lines" aria-hidden="true"></svg>
+        </div>
+
+        <div class="idiom-card" id="idiom-card">
+          <div class="idiom-card__icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><use href="#icon-book"></use></svg>
+          </div>
+          <div class="idiom-card__body">
+            <div class="idiom-card__head">
+              <span class="idiom-card__overline">成語小卡</span>
+              <span class="idiom-card__clue" id="idiom-clue" hidden></span>
+            </div>
+            <p class="idiom-card__placeholder" id="idiom-placeholder">配對成功後，這裡會亮起這個成語的完整意思和例句。</p>
+            <div id="idiom-detail" hidden>
+              <h3 id="idiom-term"></h3>
+              <p id="idiom-meaning"></p>
+              <p class="idiom-example"><span class="idiom-example__tag">例句</span><span id="idiom-example-text"></span></p>
+            </div>
+          </div>
+        </div>
+
+        <p class="board-footnote">每對 +100 分　·　連擊每次 +20 分（上限 +60）　·　提示 −30 分</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>成語星圖 · 2026–2027 人工智能科個人作品</span>
+      <span>所有插畫與圖示均以原創 SVG 製作</span>
+    </div>
+  </footer>
+
+  <!-- 結算畫面 -->
+  <div class="result-overlay" id="result-overlay" hidden>
+    <section class="result-dialog" id="result-dialog" role="dialog" aria-modal="true" aria-labelledby="result-title" aria-describedby="result-subtitle" tabindex="-1">
+      <div class="result-emblem" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24"><use href="#icon-star"></use></svg>
+      </div>
+      <p class="result-kicker" id="result-kicker">星河已亮</p>
+      <h2 id="result-title">星圖完成！</h2>
+      <p class="result-subtitle" id="result-subtitle"></p>
+      <div class="result-stars" id="result-stars" aria-hidden="true"></div>
+      <p class="sr-only" id="result-star-text"></p>
+      <div class="result-stats">
+        <div class="result-stat">
+          <span>得分</span>
+          <strong id="result-score">0</strong>
+        </div>
+        <div class="result-stat">
+          <span>剩餘時間</span>
+          <strong id="result-time">00:00</strong>
+        </div>
+        <div class="result-stat">
+          <span>翻牌次數</span>
+          <strong id="result-flips">0</strong>
+        </div>
+        <div class="result-stat">
+          <span>最高連擊</span>
+          <strong id="result-combo">×0</strong>
+        </div>
+      </div>
+      <p class="result-record" id="result-record" hidden>新紀錄！你把個人最佳推得更高。</p>
+      <div class="result-actions">
+        <button class="btn btn--primary" id="result-retry" type="button">再玩一次</button>
+        <button class="btn btn--secondary result-home" id="result-home" type="button">回到星圖</button>
+      </div>
+      <p class="result-note" id="result-note">換一個節奏，再挑戰一次自己的最佳紀錄。</p>
+    </section>
+  </div>
+
+  <div class="sr-only" id="live-region" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

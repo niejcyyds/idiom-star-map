@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none" role="img" aria-labelledby="star-map-title">
+  <title id="star-map-title">成語星圖原創星座插畫</title>
+
+  <defs>
+    <radialGradient id="core-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe6ad" stop-opacity=".86"/>
+      <stop offset=".28" stop-color="#f6c56b" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#f6c56b" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="main-star" x1="235" y1="235" x2="365" y2="365" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff4d4"/>
+      <stop offset=".48" stop-color="#ffdfa0"/>
+      <stop offset="1" stop-color="#e8ad4e"/>
+    </linearGradient>
+
+    <linearGradient id="constellation-line" x1="122" y1="148" x2="490" y2="455" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe3a3" stop-opacity=".9"/>
+      <stop offset=".52" stop-color="#f6c56b" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#8ed0df" stop-opacity=".58"/>
+    </linearGradient>
+
+    <linearGradient id="orbit-gold" x1="90" y1="80" x2="510" y2="530" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f6c56b" stop-opacity=".62"/>
+      <stop offset=".5" stop-color="#f6c56b" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#8ed0df" stop-opacity=".48"/>
+    </linearGradient>
+
+    <filter id="soft-glow" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="4.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="strong-glow" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="11" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <g id="spark">
+      <path d="M0-12C1.4-3.8 3.8-1.4 12 0 3.8 1.4 1.4 3.8 0 12-1.4 3.8-3.8 1.4-12 0-3.8-1.4-1.4-3.8 0-12Z" fill="currentColor"/>
+    </g>
+  </defs>
+
+  <!-- 柔和星雲與軌道 -->
+  <circle cx="300" cy="300" r="232" fill="url(#core-halo)" opacity=".46"/>
+  <circle cx="300" cy="300" r="224" stroke="url(#orbit-gold)" stroke-width="1.2"/>
+  <circle cx="300" cy="300" r="207" stroke="#f6c56b" stroke-opacity=".5" stroke-width="4.2" stroke-linecap="round" stroke-dasharray="1 26.4"/>
+  <circle cx="300" cy="300" r="183" stroke="#f6c56b" stroke-opacity=".17" stroke-width="1" stroke-dasharray="2 7"/>
+  <circle cx="300" cy="300" r="148" stroke="#8ed0df" stroke-opacity=".19" stroke-width="1"/>
+  <circle cx="300" cy="300" r="112" stroke="#f6c56b" stroke-opacity=".13" stroke-width="1" stroke-dasharray="3 8"/>
+
+  <!-- 星點 -->
+  <g fill="#f6c56b">
+    <circle cx="104" cy="266" r="1.4" opacity=".62"/>
+    <circle cx="132" cy="195" r="1" opacity=".5"/>
+    <circle cx="196" cy="112" r="1.6" opacity=".8"/>
+    <circle cx="253" cy="92" r="1" opacity=".42"/>
+    <circle cx="295" cy="74" r="1.2" opacity=".6"/>
+    <circle cx="342" cy="100" r="1" opacity=".38"/>
+    <circle cx="389" cy="118" r="1.7" opacity=".76"/>
+    <circle cx="443" cy="144" r="1" opacity=".48"/>
+    <circle cx="471" cy="187" r="1.4" opacity=".62"/>
+    <circle cx="499" cy="241" r="1" opacity=".45"/>
+    <circle cx="509" cy="289" r="1.8" opacity=".78"/>
+    <circle cx="495" cy="341" r="1" opacity=".5"/>
+    <circle cx="506" cy="387" r="1.2" opacity=".44"/>
+    <circle cx="486" cy="430" r="1.5" opacity=".7"/>
+    <circle cx="451" cy="475" r="1" opacity=".42"/>
+    <circle cx="421" cy="499" r="1.6" opacity=".72"/>
+    <circle cx="372" cy="526" r="1" opacity=".48"/>
+    <circle cx="313" cy="524" r="1.3" opacity=".58"/>
+    <circle cx="258" cy="516" r="1.1" opacity=".46"/>
+    <circle cx="201" cy="493" r="1.7" opacity=".76"/>
+    <circle cx="145" cy="465" r="1" opacity=".45"/>
+    <circle cx="115" cy="421" r="1.4" opacity=".62"/>
+    <circle cx="90" cy="377" r="1.2" opacity=".5"/>
+    <circle cx="83" cy="323" r="1.5" opacity=".68"/>
+    <circle cx="90" cy="280" r="1" opacity=".45"/>
+    <circle cx="186" cy="330" r="1.2" opacity=".55"/>
+    <circle cx="232" cy="394" r="1.6" opacity=".68"/>
+    <circle cx="318" cy="244" r="1.1" opacity=".56"/>
+    <circle cx="359" cy="355" r="1.4" opacity=".62"/>
+    <circle cx="229" cy="269" r="1" opacity=".5"/>
+    <circle cx="373" cy="228" r="1" opacity=".44"/>
+    <circle cx="417" cy="364" r="1.1" opacity=".5"/>
+  </g>
+
+  <g fill="#e8f8ff">
+    <circle cx="172" cy="202" r=".8" opacity=".55"/>
+    <circle cx="280" cy="132" r=".9" opacity=".48"/>
+    <circle cx="428" cy="191" r=".8" opacity=".5"/>
+    <circle cx="430" cy="407" r=".9" opacity=".45"/>
+    <circle cx="337" cy="477" r=".8" opacity=".52"/>
+    <circle cx="173" cy="431" r=".9" opacity=".44"/>
+    <circle cx="142" cy="294" r=".8" opacity=".48"/>
+    <circle cx="476" cy="306" r=".8" opacity=".46"/>
+  </g>
+
+  <!-- 外圈星座連線 -->
+  <g stroke="url(#constellation-line)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M160 245 218 148 328 187 398 126 466 231 424 315 489 400 371 453 294 402 203 467 122 370 157 304Z" opacity=".78"/>
+    <path d="M328 187 424 315M294 402 160 245M371 453 203 467" opacity=".25" stroke-dasharray="3 7"/>
+  </g>
+
+  <!-- 星座節點 -->
+  <g fill="#ffe4a7" filter="url(#soft-glow)">
+    <circle cx="160" cy="245" r="3.3"/>
+    <circle cx="218" cy="148" r="3.8"/>
+    <circle cx="328" cy="187" r="3.1"/>
+    <circle cx="398" cy="126" r="4.2"/>
+    <circle cx="466" cy="231" r="3.2"/>
+    <circle cx="424" cy="315" r="3.5"/>
+    <circle cx="489" cy="400" r="3.3"/>
+    <circle cx="371" cy="453" r="3.8"/>
+    <circle cx="294" cy="402" r="3.1"/>
+    <circle cx="203" cy="467" r="3.6"/>
+    <circle cx="122" cy="370" r="3.2"/>
+    <circle cx="157" cy="304" r="3"/>
+  </g>
+  <g fill="#f4fbff">
+    <circle cx="218" cy="148" r="1.3"/>
+    <circle cx="398" cy="126" r="1.35"/>
+    <circle cx="371" cy="453" r="1.25"/>
+    <circle cx="203" cy="467" r="1.15"/>
+  </g>
+
+  <!-- 小型星芒 -->
+  <g color="#ffd98e" filter="url(#soft-glow)">
+    <use href="#spark" transform="translate(196 112) scale(.7)"/>
+    <use href="#spark" transform="translate(509 289) scale(.6)"/>
+    <use href="#spark" transform="translate(421 499) scale(.55)"/>
+    <use href="#spark" transform="translate(115 421) scale(.48)"/>
+  </g>
+  <g color="#a9e1eb" filter="url(#soft-glow)" opacity=".8">
+    <use href="#spark" transform="translate(90 323) scale(.45)"/>
+    <use href="#spark" transform="translate(471 187) scale(.38)"/>
+  </g>
+
+  <!-- 中央八芒星 -->
+  <circle cx="300" cy="300" r="83" fill="url(#core-halo)" opacity=".82"/>
+  <path d="M300 222C308 274 326 292 378 300 326 308 308 326 300 378 292 326 274 308 222 300 274 292 292 274 300 222Z" fill="#8ed0df" opacity=".44" transform="rotate(45 300 300)"/>
+  <path d="M300 220C308 272 328 292 380 300 328 308 308 328 300 380 292 328 272 308 220 300 272 292 292 272 300 220Z" fill="url(#main-star)" filter="url(#strong-glow)"/>
+  <path d="M300 244C304 279 321 296 356 300 321 304 304 321 300 356 296 321 279 304 244 300 279 296 296 279 300 244Z" fill="#fff7e3" opacity=".72"/>
+  <circle cx="300" cy="300" r="9.5" fill="#fff9e9" filter="url(#soft-glow)"/>
+  <circle cx="300" cy="300" r="3.6" fill="#fff"/>
+
+  <!-- 環繞中央星的細弧 -->
+  <g stroke="#f6c56b" stroke-opacity=".3" stroke-width="1" stroke-linecap="round">
+    <path d="M241 364A78 78 0 0 1 213 298"/>
+    <path d="M383 240A78 78 0 0 1 391 326"/>
+    <path d="M346 382A78 78 0 0 1 276 400"/>
+  </g>
+</svg>
